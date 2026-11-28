@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8">
+<style>
+:root{--primary-text-color:#e1e1e1;--secondary-text-color:#9b9b9b;--primary-color:#03a9f4;--card-background-color:#1c1c1c;--divider-color:#444;--secondary-background-color:#2a2a2a}
+body{margin:0;padding:24px;background:#111;font-family:Roboto,-apple-system,Helvetica,Arial,sans-serif;width:420px;color:#e1e1e1}
+card-gate{display:block;margin-bottom:14px}
+</style>
+<body><card-gate id="a"></card-gate><card-gate id="b"></card-gate><card-gate id="c"></card-gate><card-gate id="d"></card-gate>
+<script>
+// Test harness only: stand-ins for ha-card and the card helpers, which Home Assistant provides.
+customElements.define("ha-card",class extends HTMLElement{connectedCallback(){this.style.cssText="display:block;background:#1c1c1c;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.5);color:#e1e1e1;padding:16px;box-sizing:border-box"}});
+window.loadCardHelpers=async()=>({createCardElement(cfg){const n=document.createElement("ha-card");n.innerHTML=`<div style="display:flex;align-items:center;gap:14px"><div style="width:44px;height:44px;border-radius:50%;background:#03a9f4;opacity:.8"></div><div><div style="font-weight:500">${cfg.entity}</div><div style="opacity:.7;font-size:.9em">Closed</div></div></div>`;return n}});
+</script>
+<script type="module">
+import "../card-gate.js";
+const set=(id,cfg)=>document.getElementById(id).setConfig(cfg);
+set("a",{mode:"pin",password:"1234",title:"Garage door",card:{type:"tile",entity:"cover.garage_door"}});
+set("b",{mode:"confirm",title:"Front lock",card:{type:"tile",entity:"lock.front_door"}});
+set("c",{mode:"tap",relock_after:0,title:"Thermostat",card:{type:"tile",entity:"climate.hallway"}});
+set("d",{mode:"pin",password:"1234",title:"Alarm panel",card:{type:"tile",entity:"alarm_control_panel.home"}});
+setTimeout(()=>{document.querySelector("#d").shadowRoot.querySelector("button.veil").click();const i=document.querySelector("#d").shadowRoot.querySelector("input");i.value="0000";i.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter"}));document.querySelector("#b").shadowRoot.querySelector("button.veil").click();document.querySelector("#c").shadowRoot.querySelector("button.veil").click();},150);
+setTimeout(()=>document.title="ready",450);
+</script>
