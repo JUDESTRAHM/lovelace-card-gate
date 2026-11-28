@@ -79,6 +79,8 @@ views:
 
 8 more ready-made views (living room, bedroom, kitchen, cameras, security, energy, mobile) are in the Home Dashboard Layout Pack ($9): https://dashpack.judestrahm.workers.dev/
 
+Free dashboard guides with copy-paste YAML: https://dashpack.judestrahm.workers.dev/guides/
+
 ## Coming from `custom:love-lock-card`
 
 That card (`CyrisXD/love-lock-card`) says in its README that it is not being worked on, and its last commit is from July 2024. Its open issues describe wrapped cards failing to render (`hui-map-card` and `hui-switch-card` "Custom element doesn't exist", #27, #21, #10), the Markdown card not loading (#28), "Card not showing up" (#25), no way to use it on a kiosk tablet (#18) and the lock icon disappearing after an update (#6). This card is an independent rewrite: it builds the inner card with Home Assistant's own card helpers, so any card type works. Options carry over like this (names taken from that card's README):
@@ -120,6 +122,8 @@ This project is not affiliated with the author of that card.
 - [Media Shelf Card](https://github.com/JUDESTRAHM/lovelace-media-shelf-card): browse albums and playlists as a cover grid.
 - [ZHA Device Table Card](https://github.com/JUDESTRAHM/lovelace-zha-device-table-card): sortable Zigbee device table.
 - [Board Monitor Card](https://github.com/JUDESTRAHM/lovelace-board-monitor-card): single-board computer status over MQTT.
+- [Activity Feed Card](https://github.com/JUDESTRAHM/activity-feed-card): one timeline of entity changes, calendar events and notifications.
+- [Radio Picker Card](https://github.com/JUDESTRAHM/lovelace-radio-picker-card): radio station picker.
 
 ## Development
 
